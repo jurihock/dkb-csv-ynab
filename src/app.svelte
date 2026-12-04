@@ -10,7 +10,7 @@
   let error = $state<string>('');
   let ynab = $state(true);
 
-  function update(dkbcols: string[], dkbrows: Record<string, string>[], name: string) {
+  function update(dkbcols: string[], dkbrows: Record<string, string>[], period: string, balance: string, name: string) {
     function parseGermanDate(date: string) {
       let [day, month, year] = date.split('.').map(Number);
       if (year < 100) {
@@ -84,6 +84,8 @@
 
     data = {
       name: name,
+      balance: balance,
+      period: period,
       dkb:  { cols: dkbcols,  rows: dkbrows  },
       ynab: { cols: ynabcols, rows: ynabrows },
     };
@@ -146,7 +148,11 @@
             {/if}
           </label>
         </div>
-        <span class="badge ml-auto" data-variant="outline">{data.name}</span>
+        <div role="group" class="flex gap-1 ml-auto">
+          <span class="badge" data-variant="outline">{data.period}</span>
+          <span class="badge" data-variant="outline">{data.balance}</span>
+          <span class="badge" data-variant="outline">{data.name}</span>
+        </div>
       </div>
     </header>
     <section>

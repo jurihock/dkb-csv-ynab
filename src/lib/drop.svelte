@@ -3,7 +3,7 @@
   import Papa from 'papaparse';
 
   interface Props {
-    onDrop: (cols: string[], rows: Record<string, string>[], filename: string) => void;
+    onDrop: (cols: string[], rows: Record<string, string>[], period: string, balance: string, name: string) => void;
     onError?: (message: string) => void;
   }
 
@@ -34,10 +34,21 @@
     try {
       const text = await file.text();
       const lines = text.split(/\r?\n/);
-      const offset = lines.findIndex(line =>
+
+      const csv_offset = lines.findIndex(line =>
         line.startsWith('"Buchungsdatum"') ||
         line.startsWith('Buchungsdatum'));
-      const csv = lines.slice(offset).join('\n');
+      const csv = lines.slice(csv_offset).join('\n');
+
+      const period_offset = lines.findIndex(line =>
+        line.startsWith('"Zeitraum') ||
+        line.startsWith('Zeitraum'));
+      const period = lines[period_offset].split(';').pop()!.replace(/^"|"$/g, '');
+
+      const balance_offset = lines.findIndex(line =>
+        line.startsWith('"Kontostand vom') ||
+        line.startsWith('Kontostand vom'));
+      const balance = lines[balance_offset].split(';').pop()!.replace(/^"|"$/g, '');
 
       const results = Papa.parse(csv, {
         header: true,
@@ -52,7 +63,7 @@
         const cols = results.meta.fields as string[];
         const rows = results.data as Record<string, string>[];
         if (cols.length > 0 && rows.length > 0) {
-          onDrop(cols, rows, file.name);
+          onDrop(cols, rows, period, balance, file.name);
         }
       }
     } catch (error) {
