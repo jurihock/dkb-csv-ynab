@@ -13,14 +13,16 @@
   <table class="table">
     <thead>
       <tr>
+        <th>#</th>
         {#each cols as col}
           <th>{col}</th>
         {/each}
       </tr>
     </thead>
     <tbody>
-      {#each rows as row}
+      {#each rows as row, idx}
         <tr>
+          <th>{idx+1}</th>
           {#each cols as col}
             <td>
               {row[col]}
