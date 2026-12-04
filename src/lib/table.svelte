@@ -22,7 +22,7 @@
     <tbody>
       {#each rows as row, idx}
         <tr>
-          <th>{idx+1}</th>
+          <th>{rows.length - idx}</th>
           {#each cols as col}
             <td>
               {row[col]}
