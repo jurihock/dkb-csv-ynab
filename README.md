@@ -43,7 +43,7 @@ npm run dev
 | DKB | YNAB | Format |
 | --- | ---- | ------ |
 | `Buchungsdatum` or `Wertstellung` | `Date` | `YYYY-MM-DD` |
-| `Zahlungsempfänger*in` or `Zahlungspflichtige*r` or `IBAN` | `Payee` | |
-| `Verwendungszweck` | `Memo` | |
+| `Zahlungsempfänger*in` or `Zahlungspflichtige*r` | `Payee` | |
+| `Verwendungszweck` and `IBAN` | `Memo` | |
 | `Betrag (€)` or `Betrag` if `< 0` | `Outflow` | `1234.56` |
 | `Betrag (€)` or `Betrag` if `> 0` | `Inflow` | `1234.56` |

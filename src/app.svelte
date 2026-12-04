@@ -65,11 +65,9 @@
         const dkbrow = dkbrows[i];
         const date = parseGermanDate(dkbrow['Buchungsdatum'] || dkbrow['Wertstellung']);
         const amount = parseGermanAmount(dkbrow['Betrag (€)'] || dkbrow['Betrag']);
-        const payee = amount > 0
-          ? [dkbrow['Zahlungspflichtige*r'], dkbrow['IBAN']].join(' ')
-          : [dkbrow['Zahlungsempfänger*in'], dkbrow['IBAN']].join(' ');
-        const memo = dkbrow['Verwendungszweck'];
-        if (amount === 0) {
+        const payee = amount > 0 ? dkbrow['Zahlungspflichtige*r'] : dkbrow['Zahlungsempfänger*in'];
+        const memo = [dkbrow['Verwendungszweck'], 'IBAN', dkbrow['IBAN']].join(' ');
+        if (amount == 0) {
           continue;
         }
         ynabrows.push({
